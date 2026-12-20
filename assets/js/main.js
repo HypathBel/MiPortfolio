@@ -152,23 +152,6 @@
   }
 
   /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
-        });
-      }
-    })
-  }
-
-  /**
    * Porfolio isotope and filter
    */
   window.addEventListener('load', () => {
@@ -363,28 +346,71 @@
         window.location.href = mailto
       }
 
+      // Formspree endpoint not configured yet -> open the email client instead
+      if (!action || action.indexOf('YOUR_FORM_ID') !== -1) {
+        mailtoFallback()
+        return
+      }
+
       fetch(action, {
         method: 'POST',
         body: formData,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        headers: { 'Accept': 'application/json' }
       })
-        .then(response => response.text())
-        .then(data => {
+        .then(response => {
+          if (!response.ok) throw new Error('Form submission failed')
+          return response.json()
+        })
+        .then(() => {
           if (loading) loading.classList.remove('d-block')
-          if (data.trim() === 'OK') {
-            if (sentMsg) {
-              sentMsg.textContent = 'Your message has been sent. Thank you!'
-              sentMsg.classList.add('d-block')
-            }
-            form.reset()
-          } else {
-            throw new Error(data || 'Form submission failed')
+          if (sentMsg) {
+            sentMsg.textContent = 'Your message has been sent. Thank you!'
+            sentMsg.classList.add('d-block')
           }
+          form.reset()
         })
         .catch(() => {
           mailtoFallback()
         })
     })
+  }
+
+  /**
+   * Live counter: time elapsed in the current job (data-start="YYYY-MM-DD")
+   */
+  const jobDuration = select('#current-job-duration')
+  if (jobDuration) {
+    const start = new Date(jobDuration.dataset.start + 'T00:00:00')
+    const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's')
+    const pad = n => String(n).padStart(2, '0')
+
+    const updateDuration = () => {
+      const now = new Date()
+      let years = now.getFullYear() - start.getFullYear()
+      let months = now.getMonth() - start.getMonth()
+      let anchor = new Date(start)
+      anchor.setFullYear(start.getFullYear() + years, start.getMonth() + months)
+      if (anchor > now) {
+        months--
+        anchor = new Date(start)
+        anchor.setFullYear(start.getFullYear() + years, start.getMonth() + months)
+      }
+      if (months < 0) { years--; months += 12 }
+      const rest = now - anchor
+      const days = Math.floor(rest / 86400000)
+      const hours = Math.floor(rest % 86400000 / 3600000)
+      const minutes = Math.floor(rest % 3600000 / 60000)
+      const seconds = Math.floor(rest % 60000 / 1000)
+
+      const parts = []
+      if (years > 0) parts.push(plural(years, 'year'))
+      if (months > 0 || years > 0) parts.push(plural(months, 'month'))
+      parts.push(plural(days, 'day'))
+      jobDuration.textContent = parts.join(', ') + ' · ' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds)
+    }
+
+    updateDuration()
+    setInterval(updateDuration, 1000)
   }
 
 })()
