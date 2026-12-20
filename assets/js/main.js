@@ -387,4 +387,42 @@
     })
   }
 
+  /**
+   * Live counter: time elapsed in the current job (data-start="YYYY-MM-DD")
+   */
+  const jobDuration = select('#current-job-duration')
+  if (jobDuration) {
+    const start = new Date(jobDuration.dataset.start + 'T00:00:00')
+    const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's')
+    const pad = n => String(n).padStart(2, '0')
+
+    const updateDuration = () => {
+      const now = new Date()
+      let years = now.getFullYear() - start.getFullYear()
+      let months = now.getMonth() - start.getMonth()
+      let anchor = new Date(start)
+      anchor.setFullYear(start.getFullYear() + years, start.getMonth() + months)
+      if (anchor > now) {
+        months--
+        anchor = new Date(start)
+        anchor.setFullYear(start.getFullYear() + years, start.getMonth() + months)
+      }
+      if (months < 0) { years--; months += 12 }
+      const rest = now - anchor
+      const days = Math.floor(rest / 86400000)
+      const hours = Math.floor(rest % 86400000 / 3600000)
+      const minutes = Math.floor(rest % 3600000 / 60000)
+      const seconds = Math.floor(rest % 60000 / 1000)
+
+      const parts = []
+      if (years > 0) parts.push(plural(years, 'year'))
+      if (months > 0 || years > 0) parts.push(plural(months, 'month'))
+      parts.push(plural(days, 'day'))
+      jobDuration.textContent = parts.join(', ') + ' · ' + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds)
+    }
+
+    updateDuration()
+    setInterval(updateDuration, 1000)
+  }
+
 })()
