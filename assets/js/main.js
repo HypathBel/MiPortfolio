@@ -346,23 +346,28 @@
         window.location.href = mailto
       }
 
+      // Formspree endpoint not configured yet -> open the email client instead
+      if (!action || action.indexOf('YOUR_FORM_ID') !== -1) {
+        mailtoFallback()
+        return
+      }
+
       fetch(action, {
         method: 'POST',
         body: formData,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        headers: { 'Accept': 'application/json' }
       })
-        .then(response => response.text())
-        .then(data => {
+        .then(response => {
+          if (!response.ok) throw new Error('Form submission failed')
+          return response.json()
+        })
+        .then(() => {
           if (loading) loading.classList.remove('d-block')
-          if (data.trim() === 'OK') {
-            if (sentMsg) {
-              sentMsg.textContent = 'Your message has been sent. Thank you!'
-              sentMsg.classList.add('d-block')
-            }
-            form.reset()
-          } else {
-            throw new Error(data || 'Form submission failed')
+          if (sentMsg) {
+            sentMsg.textContent = 'Your message has been sent. Thank you!'
+            sentMsg.classList.add('d-block')
           }
+          form.reset()
         })
         .catch(() => {
           mailtoFallback()
