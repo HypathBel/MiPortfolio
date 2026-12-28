@@ -1,17 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta name="color-scheme" content="light dark">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Isabel Villegas | Aplicaciones web a medida para pequeñas empresas</title>
   <meta name="description" content="Desarrolladora freelance en Igualada. Herramientas web a medida para pequeñas empresas: pedidos, inventario, clientes y facturas en un solo sitio.">
   <meta name="keywords" content="aplicaciones a medida, automatización, pymes, desarrolladora freelance, laravel, Igualada, Anoia, Barcelona">
   <meta name="author" content="Isabel Villegas">
-
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Isabel Villegas | Aplicaciones web a medida para pequeñas empresas">
   <meta property="og:description" content="Desarrolladora freelance en Igualada. Herramientas web a medida para pequeñas empresas: pedidos, inventario, clientes y facturas en un solo sitio.">
@@ -21,59 +16,140 @@
   <meta name="twitter:title" content="Isabel Villegas | Aplicaciones web a medida para pequeñas empresas">
   <meta name="twitter:description" content="Desarrolladora freelance en Igualada. Herramientas web a medida para pequeñas empresas: pedidos, inventario, clientes y facturas en un solo sitio.">
   <meta name="twitter:image" content="https://hypathbel.github.io/MiPortfolio/assets/img/profile-img.jpg">
-
-  <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/site.css" rel="stylesheet">
-
-  <script>
-    (function () {
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) {}
-      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', stored || (dark ? 'dark' : 'light'));
-    })();
-  </script>
+  <link href="assets/css/propuesta-b.css" rel="stylesheet">
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
-
-  <header class="topbar">
-    <div class="wrap">
-      <a class="logo" href="#inicio">&gt;_ isabel<span>.villegas</span></a>
-      <nav id="nav" aria-label="Principal">
-          <a href="#servicios">Servicios</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="#proceso">Cómo trabajo</a>
-          <a href="#sobre-mi">Sobre mí</a>
-          <a href="#contacto" class="btn btn-accent">Hablemos</a>
-      </nav>
-      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar modo oscuro"><i class="bi bi-moon-stars"></i></button>
-      <button type="button" id="menu-toggle" class="icon-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i class="bi bi-list"></i></button>
-    </div>
+  <header class="top wrap">
+    <a class="brand" href="#inicio">Isabel Villegas</a>
+    <nav id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto" class="btn">Hablemos</a>
+    </nav>
+    <button type="button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i class="bi bi-list"></i></button>
   </header>
 
-  <main id="main">
-    <section id="inicio" class="hero dark-band">
+  <main>
+    <section id="inicio" class="hero wrap">
+      <p class="hello"><img src="assets/img/profile-img.jpg" alt=""> Hola, soy Isabel, desarrolladora en Igualada</p>
+      <h1>Menos Excel y menos <em>copiar datos a mano</em></h1>
+      <p class="lead">Creo herramientas web a medida para pequeñas empresas: pedidos, inventario, clientes y facturas en un solo sitio.</p>
+      <div class="actions"><a href="#contacto" class="btn">Cuéntame tu caso</a><a href="#servicios" class="link">Ver servicios y precios</a></div>
+
+      <figure class="compare">
+        <div class="before" aria-hidden="true">
+          <span class="label">Antes</span>
+          <p class="file f1"><i class="bi bi-file-earmark-spreadsheet"></i> pedidos_FINAL.xlsx</p>
+          <p class="file f2"><i class="bi bi-file-earmark-spreadsheet"></i> pedidos_FINAL_v2 (1).xlsx</p>
+          <p class="file f3"><i class="bi bi-sticky"></i> «llamar por el stock»</p>
+          <p class="file f4"><i class="bi bi-envelope"></i> RE: RE: ¿este es el bueno?</p>
+        </div>
+        <i class="bi bi-arrow-right arrow" aria-hidden="true"></i>
+        <div class="after" aria-hidden="true">
+          <span class="label">Después</span>
+          <p class="head">Pedidos de hoy</p>
+          <p class="line"><span>Pedido 1042</span><b>Preparado</b></p>
+          <p class="line"><span>Pedido 1043</span><b>Enviado</b></p>
+          <p class="line"><span>Pedido 1044</span><b class="warn">Falta stock</b></p>
+        </div>
+        <figcaption>Ejemplo ilustrativo: de varios archivos sueltos a una sola pantalla.</figcaption>
+      </figure>
+    </section>
+
+    <section id="problemas" class="wrap">
+      <h2>¿Os suena <em>alguna</em>?</h2>
+      <div class="board">
+        <article class="sticky"><h3>«Apunto el mismo pedido en tres sitios»</h3><p>Los datos se escriben una vez y llegan solos donde hacen falta.</p></article>
+        <article class="sticky"><h3>«Solo una persona entiende nuestro Excel»</h3><p>Una herramienta clara que cualquiera del equipo puede usar.</p></article>
+        <article class="sticky"><h3>«No sé qué stock tengo sin ir a mirarlo»</h3><p>Inventario y pedidos al día, desde el ordenador o el móvil.</p></article>
+        <article class="sticky"><h3>«Mis programas no se hablan entre sí»</h3><p>Los conecto para que dejes de copiar y pegar entre ellos.</p></article>
+      </div>
+    </section>
+
+    <section id="servicios" class="wrap">
+      <h2>En qué puedo <em>ayudaros</em></h2>
+      <p class="intro">Precios orientativos, IVA no incluido. Antes de empezar tendrás un presupuesto cerrado.</p>
+      <div class="menu">
+        <article class="row">
+          <div><h3>Diagnóstico</h3><p>Para saber por dónde empezar.</p></div>
+          <ul><li>Reunión para entender cómo trabajáis</li><li>Plan por escrito: qué automatizar primero</li><li>Se descuenta si seguimos con el proyecto</li></ul>
+          <div class="cost"><p><small>desde</small> 150 €</p><a href="#contacto" data-subject="Diagnóstico">Me interesa →</a></div>
+        </article>
+        <article class="row">
+          <div><h3>Automatización</h3><p>Para quitaros una tarea repetitiva.</p></div>
+          <ul><li>Conexión entre programas</li><li>Importación y exportación de datos</li><li>Avisos e informes automáticos</li></ul>
+          <div class="cost"><p><small>desde</small> 600 €</p><a href="#contacto" data-subject="Automatización">Me interesa →</a></div>
+        </article>
+        <article class="row">
+          <div><h3>Aplicación a medida</h3><p>Una herramienta hecha para tu forma de trabajar.</p></div>
+          <ul><li>Pedidos, inventario, clientes o facturas</li><li>Funciona en ordenador y móvil</li><li>Formación para tu equipo</li></ul>
+          <div class="cost"><p><small>desde</small> 2.500 €</p><a href="#contacto" data-subject="Aplicación a medida">Me interesa →</a></div>
+        </article>
+        <article class="row">
+          <div><h3>Mantenimiento</h3><p>Para que siga funcionando y mejorando.</p></div>
+          <ul><li>4 horas al mes</li><li>Arreglos de errores</li><li>Pequeñas mejoras</li></ul>
+          <div class="cost"><p><small>desde</small> 160 €<small>/mes</small></p><a href="#contacto" data-subject="Mantenimiento">Me interesa →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia" class="green">
       <div class="wrap">
-        <div>
-          <p class="prompt">&gt; Desarrolladora freelance en Igualada<span class="cursor" aria-hidden="true"></span></p>
-          <h1>Menos Excel y menos <em>copiar datos a mano</em></h1>
-          <p class="lead">Creo herramientas web a medida para pequeñas empresas: pedidos, inventario, clientes y facturas en un solo sitio.</p>
-          <div class="actions">
-            <a href="#contacto" class="btn btn-accent"><i class="bi bi-envelope"></i> Cuéntame tu caso</a>
-            <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
-          </div>
-          <div class="socials">
+        <h2>Cosas que ya he <em>resuelto</em></h2>
+        <p class="intro">Proyectos en los que he trabajado como desarrolladora en plantilla.</p>
+        <div class="work">
+        <article>
+          <p class="kicker">Empresa industrial</p>
+          <h3>Pedidos conectados con el ERP</h3>
+          <p>La entrada de pedidos necesitaba centralizarse y tenía errores manuales. <strong>Hice:</strong> Una aplicación web de pedidos conectada con su ERP (JD Edwards).</p>
+          <p class="result">Entrada de pedidos en un solo punto y menos errores manuales.</p>
+        </article>
+        <article>
+          <p class="kicker">Software para concesionarios y talleres</p>
+          <h3>Facturación automática</h3>
+          <p>Emitir facturas y comunicarlas a Hacienda requiere fiabilidad y poder rastrear cada paso. <strong>Hice:</strong> Emisión y comunicación automáticas, con un sistema de monitorización.</p>
+          <p class="result">Cada factura se puede seguir y las incidencias se detectan.</p>
+        </article>
+        <article>
+          <p class="kicker">Empresa industrial</p>
+          <h3>Datos que pasan de un sistema a otro</h3>
+          <p>La información de producto había que traspasarla entre sistemas distintos. <strong>Hice:</strong> Integración entre el PLM y el ERP, con su propia pantalla de gestión.</p>
+          <p class="result">Un traspaso de información más ágil.</p>
+        </article>
+        </div>
+        <p class="note">También publico código abierto: <a href="https://packagist.org/packages/hypathbel/model-scribe" target="_blank" rel="noopener">ModelScribe</a>, un paquete para registrar quién cambia qué en una aplicación Laravel.</p>
+      </div>
+    </section>
+
+    <section id="proceso" class="wrap">
+      <h2>Cómo <em>trabajo</em></h2>
+      <ol class="flow">
+        <li><h3>Hablamos</h3><p>Me cuentas cómo trabajáis y qué os frena. Sin tecnicismos.</p></li>
+        <li><h3>Propuesta</h3><p>Recibes por escrito qué haré, el plazo y un precio cerrado.</p></li>
+        <li><h3>Entregas pequeñas</h3><p>Vas probando la herramienta y ajustamos sobre la marcha.</p></li>
+        <li><h3>Formación y soporte</h3><p>Enseño a tu equipo a usarla y sigo disponible.</p></li>
+      </ol>
+    </section>
+
+    <section id="sobre-mi" class="wrap about">
+      <img src="assets/img/profile-img.jpg" alt="Isabel Villegas" loading="lazy">
+      <div>
+        <h2>Hablarás siempre <em>conmigo</em></h2>
+        <p>Llevo más de tres años creando aplicaciones para empresas: pedidos, integraciones entre sistemas y facturación. Trabajo por mi cuenta, sin intermediarios.</p>
+        <p>Atiendo en castellano, catalán e inglés. En persona en la Anoia y alrededores, y en remoto en cualquier sitio.</p>
+        <p class="small">Sinigual (2026) · Original Buff (2023 – 2026) · DAM · Máster en Ciberseguridad (en curso) · Laravel, Angular y Docker</p>
+        <p class="cv">Mi CV:
+            <a href="assets/pdf/CV_ivillegas_es.pdf" download="CV-Castellano"><i class="bi bi-download"></i> Castellano</a>
+            <a href="assets/pdf/CV_ivillegas_ca.pdf" download="CV-Catala"><i class="bi bi-download"></i> Catalán</a>
+            <a href="assets/pdf/CV_ivillegas_en.pdf" download="CV-English"><i class="bi bi-download"></i> Inglés</a>
+          </p>
+        <div class="socials">
           <a href="https://github.com/HypathBel" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
           <a href="https://www.linkedin.com/in/isabel-villegas-130791263/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
           <a href="https://larabelles.com/directory/isabel-villegas" aria-label="Larabelles" target="_blank" rel="noopener"><svg viewBox="0 0 33 39" width="17" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -86,191 +162,25 @@
               <path fill-rule="evenodd" clip-rule="evenodd" d="M16.1862 0C7.1098 0 0 7.38188 0 16.8062V20.3854C0 30.5602 8.28129 38.8381 18.4611 38.8381H26.0149C26.9853 38.8381 27.772 38.0518 27.772 37.0819C27.772 36.1121 26.9853 35.3257 26.0149 35.3257H18.4611C10.2193 35.3257 3.51405 28.6235 3.51405 20.3854V16.8062C3.51405 9.22765 8.96218 3.51246 16.1866 3.51246C23.52 3.51246 29.486 9.47618 29.486 16.8062V20.987C29.486 24.8643 26.3299 28.0189 22.4504 28.0189H20.2822C16.0034 28.0189 12.5224 24.5398 12.5224 20.2625V14.7826C12.5224 13.7008 13.4031 12.8201 14.4858 12.8201C15.5682 12.8201 16.4489 13.7008 16.4489 14.7826V17.7765C16.4489 21.091 19.1472 23.7886 22.4631 23.7886H24.7605C25.7303 23.7886 26.5171 23.0022 26.5171 22.0319C26.5171 21.0624 25.7303 20.2761 24.7605 20.2761H22.4631C21.0847 20.2761 19.9629 19.1543 19.9629 17.7765V14.7826C19.9629 11.7636 17.5061 9.30756 14.4858 9.30756C11.4655 9.30756 9.00782 11.7636 9.00782 14.7826V20.2625C9.00782 26.476 14.0654 31.5314 20.2822 31.5314H22.4504C28.2674 31.5314 33 26.8009 33 20.987V16.8062C33 7.53946 25.4576 0 16.1862 0Z" fill="url(#larabelles-grad)" />
             </svg></a>
         </div>
-        </div>
-        <figure class="portrait">
-          <img src="assets/img/profile-img.jpg" alt="Isabel Villegas" width="960" height="960" fetchpriority="high">
-          <figcaption><span class="dot" aria-hidden="true"></span> Disponible para nuevos proyectos</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section id="problemas">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">// te suena</p>
-          <h2>¿Os pasa esto?</h2>
-          
-        </header>
-        <div class="grid grid-2">
-          <article class="card pain">
-            <i class="bi bi-files" aria-hidden="true"></i>
-            <h3>«Apunto el mismo pedido en tres sitios»</h3>
-            <p><span aria-hidden="true">→</span> Los datos se escriben una vez y llegan solos donde hacen falta.</p>
-          </article>
-          <article class="card pain">
-            <i class="bi bi-table" aria-hidden="true"></i>
-            <h3>«Solo una persona entiende nuestro Excel»</h3>
-            <p><span aria-hidden="true">→</span> Una herramienta clara que cualquiera del equipo puede usar.</p>
-          </article>
-          <article class="card pain">
-            <i class="bi bi-box-seam" aria-hidden="true"></i>
-            <h3>«No sé qué stock tengo sin ir a mirarlo»</h3>
-            <p><span aria-hidden="true">→</span> Inventario y pedidos al día, desde el ordenador o el móvil.</p>
-          </article>
-          <article class="card pain">
-            <i class="bi bi-plug" aria-hidden="true"></i>
-            <h3>«Mis programas no se hablan entre sí»</h3>
-            <p><span aria-hidden="true">→</span> Los conecto para que dejes de copiar y pegar entre ellos.</p>
-          </article>
-        </div>
+    <section id="preguntas" class="wrap faq">
+      <h2>Preguntas <em>frecuentes</em></h2>
+      <div>
+        <details><summary>No sé nada de tecnología, ¿es un problema?</summary><p>No. Me basta con que me expliques cómo trabajáis hoy. De la parte técnica me ocupo yo.</p></details>
+        <details><summary>¿Tengo que cambiar los programas que ya uso?</summary><p>No necesariamente. Muchas veces se pueden conectar con lo que falta. Lo vemos en el diagnóstico.</p></details>
+        <details><summary>¿Cuánto tarda un proyecto?</summary><p>Depende del alcance. El plazo va por escrito en la propuesta, antes de empezar.</p></details>
+        <details><summary>¿Qué pasa si necesito cambios después?</summary><p>Puedes contratar el mantenimiento mensual o pedirme un presupuesto para esa mejora.</p></details>
       </div>
     </section>
 
-    <section id="servicios" class="alt">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">// servicios</p>
-          <h2>En qué puedo ayudaros</h2>
-          <p class="sub">Precios orientativos, IVA no incluido. Antes de empezar tendrás un presupuesto cerrado.</p>
-        </header>
-        <div class="grid grid-4">
-          <article class="card plan featured">
-            <span class="ribbon">Empieza aquí</span>
-            <h3>Diagnóstico</h3>
-            <p class="muted">Para saber por dónde empezar.</p>
-            <p class="price"><span>desde</span> 150 €</p>
-            <ul><li>Reunión para entender cómo trabajáis</li><li>Plan por escrito: qué automatizar primero</li><li>Se descuenta si seguimos con el proyecto</li></ul>
-            <a class="btn btn-accent" href="#contacto" data-subject="Diagnóstico">Me interesa</a>
-          </article>
-          <article class="card plan">
-            
-            <h3>Automatización</h3>
-            <p class="muted">Para quitaros una tarea repetitiva.</p>
-            <p class="price"><span>desde</span> 600 €</p>
-            <ul><li>Conexión entre programas</li><li>Importación y exportación de datos</li><li>Avisos e informes automáticos</li></ul>
-            <a class="btn btn-line" href="#contacto" data-subject="Automatización">Me interesa</a>
-          </article>
-          <article class="card plan">
-            
-            <h3>Aplicación a medida</h3>
-            <p class="muted">Una herramienta hecha para tu forma de trabajar.</p>
-            <p class="price"><span>desde</span> 2.500 €</p>
-            <ul><li>Pedidos, inventario, clientes o facturas</li><li>Funciona en ordenador y móvil</li><li>Formación para tu equipo</li></ul>
-            <a class="btn btn-line" href="#contacto" data-subject="Aplicación a medida">Me interesa</a>
-          </article>
-          <article class="card plan">
-            
-            <h3>Mantenimiento</h3>
-            <p class="muted">Para que siga funcionando y mejorando.</p>
-            <p class="price"><span>desde</span> 160 €<small>/mes</small></p>
-            <ul><li>4 horas al mes</li><li>Arreglos de errores</li><li>Pequeñas mejoras</li></ul>
-            <a class="btn btn-line" href="#contacto" data-subject="Mantenimiento">Me interesa</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experiencia">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">// experiencia</p>
-          <h2>Problemas reales que ya he resuelto</h2>
-          <p class="sub">Proyectos en los que he trabajado como desarrolladora en plantilla.</p>
-        </header>
-        <div class="cases">
-          <article class="card case">
-            <div class="case-title"><p class="tag">Empresa industrial</p><h3>Pedidos conectados con el ERP</h3></div>
-            <dl>
-              <div><dt>Problema</dt><dd>La entrada de pedidos necesitaba centralizarse y tenía errores manuales.</dd></div>
-              <div><dt>Solución</dt><dd>Una aplicación web de pedidos conectada con su ERP (JD Edwards).</dd></div>
-              <div><dt>Resultado</dt><dd>Entrada de pedidos en un solo punto y menos errores manuales.</dd></div>
-            </dl>
-          </article>
-          <article class="card case">
-            <div class="case-title"><p class="tag">Software para concesionarios y talleres</p><h3>Facturación automática</h3></div>
-            <dl>
-              <div><dt>Problema</dt><dd>Emitir facturas y comunicarlas a Hacienda requiere fiabilidad y poder rastrear cada paso.</dd></div>
-              <div><dt>Solución</dt><dd>Emisión y comunicación automáticas, con un sistema de monitorización.</dd></div>
-              <div><dt>Resultado</dt><dd>Cada factura se puede seguir y las incidencias se detectan.</dd></div>
-            </dl>
-          </article>
-          <article class="card case">
-            <div class="case-title"><p class="tag">Empresa industrial</p><h3>Datos que pasan de un sistema a otro</h3></div>
-            <dl>
-              <div><dt>Problema</dt><dd>La información de producto había que traspasarla entre sistemas distintos.</dd></div>
-              <div><dt>Solución</dt><dd>Integración entre el PLM y el ERP, con su propia pantalla de gestión.</dd></div>
-              <div><dt>Resultado</dt><dd>Un traspaso de información más ágil.</dd></div>
-            </dl>
-          </article>
-        </div>
-        <p class="note">También publico código abierto: <a href="https://packagist.org/packages/hypathbel/model-scribe" target="_blank" rel="noopener">ModelScribe</a>, un paquete para registrar quién cambia qué en una aplicación Laravel.</p>
-      </div>
-    </section>
-
-    <section id="proceso" class="alt">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">// proceso</p>
-          <h2>Cómo trabajo</h2>
-          
-        </header>
-        <ol class="steps">
-          <li><span class="num">01</span><h3>Hablamos</h3><p>Me cuentas cómo trabajáis y qué os frena. Sin tecnicismos.</p></li>
-          <li><span class="num">02</span><h3>Propuesta</h3><p>Recibes por escrito qué haré, el plazo y un precio cerrado.</p></li>
-          <li><span class="num">03</span><h3>Entregas pequeñas</h3><p>Vas probando la herramienta y ajustamos sobre la marcha.</p></li>
-          <li><span class="num">04</span><h3>Formación y soporte</h3><p>Enseño a tu equipo a usarla y sigo disponible.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="sobre-mi">
-      <div class="wrap about">
+    <section id="contacto" class="wrap">
+      <div class="contact">
         <div>
-          <p class="eyebrow">// sobre mí</p>
-          <h2>Soy Isabel, desarrolladora en Igualada.</h2>
-          <p>Llevo más de tres años creando aplicaciones para empresas: pedidos, integraciones entre sistemas y facturación. Trabajo por mi cuenta, así que hablarás siempre conmigo, sin intermediarios.</p>
-          <p>Atiendo en castellano, catalán e inglés. En persona en la Anoia y alrededores, y en remoto en cualquier sitio.</p>
-          <p class="cv">Mi CV:
-            <a href="assets/pdf/CV_ivillegas_es.pdf" download="CV-Castellano"><i class="bi bi-download"></i> Castellano</a>
-            <a href="assets/pdf/CV_ivillegas_ca.pdf" download="CV-Catala"><i class="bi bi-download"></i> Catalán</a>
-            <a href="assets/pdf/CV_ivillegas_en.pdf" download="CV-English"><i class="bi bi-download"></i> Inglés</a>
-          </p>
-        </div>
-        <dl class="card facts">
-          <div><dt>trayectoria</dt><dd>Sinigual (2026)<br>Original Buff (2023 – 2026)</dd></div>
-          <div><dt>formación</dt><dd>DAM y máster de especialización en Ciberseguridad (en curso)</dd></div>
-          <div><dt>stack</dt><dd>Laravel, PHP, Angular, MySQL, PostgreSQL y Docker</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="preguntas" class="alt">
-      <div class="wrap narrow">
-        <header class="section-head">
-          <p class="eyebrow">// faq</p>
-          <h2>Preguntas frecuentes</h2>
-          
-        </header>
-        <div class="faq">
-          <details><summary>No sé nada de tecnología, ¿es un problema?</summary><p>No. Me basta con que me expliques cómo trabajáis hoy. De la parte técnica me ocupo yo.</p></details>
-          <details><summary>¿Tengo que cambiar los programas que ya uso?</summary><p>No necesariamente. Muchas veces se pueden conectar con lo que falta. Lo vemos en el diagnóstico.</p></details>
-          <details><summary>¿Cuánto tarda un proyecto?</summary><p>Depende del alcance. El plazo va por escrito en la propuesta, antes de empezar.</p></details>
-          <details><summary>¿Qué pasa si necesito cambios después?</summary><p>Puedes contratar el mantenimiento mensual o pedirme un presupuesto para esa mejora.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="contact dark-band">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow">// contacto</p>
-          <h2>Cuéntame tu caso</h2>
-          <p class="lead">Explícame qué os quita tiempo y vemos si puedo ayudaros.</p>
-          <ul class="contact-list">
-            <li><i class="bi bi-geo-alt"></i> Igualada (Barcelona) y en remoto</li>
-            <li><i class="bi bi-envelope"></i> <a href="mailto:isabelvillegas915@gmail.com">isabelvillegas915@gmail.com</a></li>
-            <li><i class="bi bi-phone"></i> <a href="tel:+34603644111">+34 603 64 41 11</a></li>
-          </ul>
+          <h2>¿Tomamos un <em>café</em>?</h2>
+          <p>Explícame qué os quita tiempo y vemos si puedo ayudaros.</p>
+          <p><a href="mailto:isabelvillegas915@gmail.com">isabelvillegas915@gmail.com</a><br><a href="tel:+34603644111">+34 603 64 41 11</a></p>
         </div>
         <form action="https://formspree.io/f/xrpkyeny" method="post" role="form" id="contact_form">
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
@@ -289,33 +199,17 @@
                 <label for="privacy">He leído la <a href="privacidad.html">política de privacidad</a>.</label>
               </div>
               <p class="status" role="status" aria-live="polite"></p>
-              <button type="submit" class="btn btn-accent">Enviar mensaje</button>
+              <button type="submit" class="btn">Enviar mensaje</button>
             </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <p>&copy; <span id="year"></span> Isabel Villegas</p>
-      <p><a href="aviso-legal.html">Aviso legal</a> <a href="privacidad.html">Privacidad</a></p>
-      <div class="socials">
-          <a href="https://github.com/HypathBel" aria-label="GitHub" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
-          <a href="https://www.linkedin.com/in/isabel-villegas-130791263/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
-          <a href="https://larabelles.com/directory/isabel-villegas" aria-label="Larabelles" target="_blank" rel="noopener"><svg viewBox="0 0 33 39" width="17" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="larabelles-grad-2" x1="-8.8516" y1="47.8931" x2="41.1783" y2="63.4457" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#E2474F" />
-                  <stop offset="1" stop-color="#FECB90" />
-                </linearGradient>
-              </defs>
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M16.1862 0C7.1098 0 0 7.38188 0 16.8062V20.3854C0 30.5602 8.28129 38.8381 18.4611 38.8381H26.0149C26.9853 38.8381 27.772 38.0518 27.772 37.0819C27.772 36.1121 26.9853 35.3257 26.0149 35.3257H18.4611C10.2193 35.3257 3.51405 28.6235 3.51405 20.3854V16.8062C3.51405 9.22765 8.96218 3.51246 16.1866 3.51246C23.52 3.51246 29.486 9.47618 29.486 16.8062V20.987C29.486 24.8643 26.3299 28.0189 22.4504 28.0189H20.2822C16.0034 28.0189 12.5224 24.5398 12.5224 20.2625V14.7826C12.5224 13.7008 13.4031 12.8201 14.4858 12.8201C15.5682 12.8201 16.4489 13.7008 16.4489 14.7826V17.7765C16.4489 21.091 19.1472 23.7886 22.4631 23.7886H24.7605C25.7303 23.7886 26.5171 23.0022 26.5171 22.0319C26.5171 21.0624 25.7303 20.2761 24.7605 20.2761H22.4631C21.0847 20.2761 19.9629 19.1543 19.9629 17.7765V14.7826C19.9629 11.7636 17.5061 9.30756 14.4858 9.30756C11.4655 9.30756 9.00782 11.7636 9.00782 14.7826V20.2625C9.00782 26.476 14.0654 31.5314 20.2822 31.5314H22.4504C28.2674 31.5314 33 26.8009 33 20.987V16.8062C33 7.53946 25.4576 0 16.1862 0Z" fill="url(#larabelles-grad-2)" />
-            </svg></a>
-        </div>
-    </div>
+  <footer class="wrap">
+    <p>&copy; <span id="year"></span> Isabel Villegas</p>
+    <p><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a></p>
   </footer>
 
   <script src="assets/js/site.js"></script>
 </body>
-
 </html>
