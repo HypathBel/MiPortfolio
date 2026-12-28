@@ -337,10 +337,10 @@
         const subject = form.querySelector('[name=subject]').value
         const message = form.querySelector('[name=message]').value
         const mailto = 'mailto:isabelvillegas915@gmail.com' +
-          '?subject=' + encodeURIComponent(subject || 'Contact from portfolio') +
-          '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message)
+          '?subject=' + encodeURIComponent(subject || 'Consulta desde la web') +
+          '&body=' + encodeURIComponent('Nombre: ' + name + '\nCorreo: ' + email + '\n\n' + message)
         if (sentMsg) {
-          sentMsg.textContent = 'Opening your email app so you can send it manually...'
+          sentMsg.textContent = 'Abriendo tu programa de correo para que puedas enviarlo...'
           sentMsg.classList.add('d-block')
         }
         window.location.href = mailto
@@ -364,7 +364,7 @@
         .then(() => {
           if (loading) loading.classList.remove('d-block')
           if (sentMsg) {
-            sentMsg.textContent = 'Your message has been sent. Thank you!'
+            sentMsg.textContent = 'Mensaje enviado. ¡Gracias!'
             sentMsg.classList.add('d-block')
           }
           form.reset()
