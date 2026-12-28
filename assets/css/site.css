@@ -180,3 +180,13 @@ form input:not([type=checkbox]), form textarea { width: 100%; padding: 12px 14px
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
 }
+/* detalle técnico desplegable (propuesta A) */
+.tech { margin-top: 48px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 26px; }
+.tech summary { cursor: pointer; font-weight: 700; color: var(--accent-text); }
+.tech h3 { font-size: 20px; margin-top: 18px; }
+.tech p { color: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+.tech table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tech th, .tech td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+.tech th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tech-note { font-size: 14px; }

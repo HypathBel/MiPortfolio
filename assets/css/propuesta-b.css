@@ -129,3 +129,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
 .legal h1 { font-size: 42px; margin-top: 30px; }
 .legal h2 { font-size: 24px; margin-top: 30px; }
 .back { margin: 24px 0 0 max(20px, calc((100% - 780px) / 2)); }
+/* detalle técnico desplegable */
+.tech { margin: 48px auto 0; max-width: 900px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.tech summary { cursor: pointer; font: 700 20px var(--serif); color: var(--clay); }
+.tech h3 { font-size: 24px; margin-top: 22px; }
+.tech p { color: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+.tech table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tech th, .tech td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+.tech th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tech-note { font-size: 14px; }
