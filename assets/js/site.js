@@ -62,3 +62,24 @@
       .then(function () { button.disabled = false; });
   });
 })();
+
+// Capturas ampliables (sin JavaScript, el enlace abre la imagen)
+(function () {
+  var links = document.querySelectorAll('[data-zoom]');
+  if (!links.length || typeof HTMLDialogElement !== 'function') return;
+  var dialog = document.createElement('dialog');
+  dialog.className = 'zoom';
+  dialog.innerHTML = '<form method="dialog"><button>Cerrar</button></form><img alt="">';
+  document.body.appendChild(dialog);
+  var image = dialog.querySelector('img');
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+})();
